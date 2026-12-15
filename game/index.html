@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="lantern" aria-hidden="true"><span></span></div>
+      <div>
+        <h1>Twin Lanterns</h1>
+        <p>Spot the difference &middot; two pictures, one quiet lie in each corner</p>
+      </div>
+    </div>
+    <div class="hud" role="status" aria-label="Game status">
+      <div class="stat big"><label>Found</label><strong id="foundCount">0 / 6</strong><em id="remainCount">6 remain</em></div>
+      <div class="stat"><label>Score</label><strong id="score">0</strong><em id="combo">combo &times;1</em></div>
+      <div class="stat"><label>Time</label><strong id="clock">1:30</strong><em id="mistakes">0 mistakes</em></div>
+      <div class="stat"><label>Hints</label><strong id="hints">3</strong><em>press H</em></div>
+    </div>
+  </header>
+
+  <section id="levelbar">
+    <div id="levels" aria-label="Choose a level"></div>
+    <div id="timerWrap" aria-hidden="true"><div id="timerBar"></div></div>
+    <div class="actions">
+      <button id="hintBtn" type="button">Hint <kbd>H</kbd></button>
+      <button id="pauseBtn" type="button">Pause <kbd>P</kbd></button>
+      <button id="restartBtn" type="button">Restart <kbd>R</kbd></button>
+      <button id="soundBtn" type="button">Sound on <kbd>M</kbd></button>
+    </div>
+  </section>
+
+  <p id="message">Click a difference on either picture. Wrong clicks cost 5 seconds.</p>
+
+  <section id="stage">
+    <figure class="panel">
+      <figcaption><span>Original</span><span class="panelTag" id="levelNameA">Harbor Morning</span></figcaption>
+      <div class="canvasWrap"><canvas id="leftCanvas" width="560" height="420"></canvas></div>
+    </figure>
+    <div id="versus" aria-hidden="true">vs</div>
+    <figure class="panel">
+      <figcaption><span>Altered twin</span><span class="panelTag" id="levelNameB">find every change</span></figcaption>
+      <div class="canvasWrap"><canvas id="rightCanvas" width="560" height="420"></canvas></div>
+    </figure>
+    <div id="overlay" hidden>
+      <div class="card">
+        <p class="eyebrow" id="overlayEyebrow">Level complete</p>
+        <h2 id="overlayTitle">Every lantern lit</h2>
+        <div id="stars" aria-label="Star rating"></div>
+        <p id="overlayText"></p>
+        <div class="cardStats" id="overlayStats"></div>
+        <div class="cardActions">
+          <button id="overlayPrimary" type="button">Next level</button>
+          <button id="overlaySecondary" type="button">Play again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="howto">
+    <span><b>Mouse</b> click either picture</span>
+    <span><b>Arrows / WASD</b> move the magnifier</span>
+    <span><b>Enter</b> mark with keyboard</span>
+    <span><b>H</b> hint &middot; <b>P</b> pause &middot; <b>R</b> restart</span>
+    <span id="bestScore"></span>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

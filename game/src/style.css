@@ -1,0 +1,117 @@
+/* Twin Lanterns — a calm gallery frame so the two pictures do the talking. */
+* { box-sizing: border-box; }
+:root {
+  --ink: #fff7e8;
+  --muted: #cbbfa9;
+  --panel: #241d2e;
+  --panel2: #171221;
+  --gold: #ffc857;
+  --coral: #ff6b5e;
+  --mint: #59e3b3;
+  --line: rgba(255, 220, 160, .22);
+}
+html { background: #120e1c; }
+html, body { margin: 0; min-height: 100vh; }
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background:
+    radial-gradient(900px 500px at 15% -10%, rgba(255, 170, 80, .28), transparent 60%),
+    radial-gradient(900px 520px at 90% -10%, rgba(90, 120, 255, .25), transparent 60%),
+    linear-gradient(160deg, #2b2138, #120e1c 70%);
+}
+#app { max-width: 1240px; margin: 0 auto; padding: 18px 22px 14px; }
+#topbar { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.lantern {
+  width: 52px; height: 62px; border: 3px solid var(--gold); border-radius: 46% 46% 42% 42%;
+  display: grid; place-items: center; background: radial-gradient(circle, #ffe9a8, #ff9d45 70%);
+  box-shadow: 0 0 28px rgba(255, 180, 80, .65);
+}
+.lantern span { width: 18px; height: 30px; border: 2px solid rgba(120, 60, 0, .55); border-radius: 50%; }
+h1 { margin: 0; font-size: 40px; letter-spacing: .5px; line-height: 1; }
+.brand p { margin: 5px 0 0; color: var(--muted); font-style: italic; font-size: 15px; }
+.hud { display: flex; gap: 10px; flex-wrap: wrap; }
+.stat {
+  min-width: 108px; padding: 8px 14px 7px; border: 1px solid var(--line); border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
+  text-align: center;
+}
+.stat label { display: block; font-size: 11px; letter-spacing: 2.4px; text-transform: uppercase; color: var(--muted); }
+.stat strong { display: block; font-size: 27px; line-height: 1.12; color: #fff; }
+.stat em { display: block; font-style: normal; font-size: 13px; color: var(--gold); }
+.stat.big { border-color: rgba(255, 200, 87, .75); background: linear-gradient(180deg, rgba(255,200,87,.22), rgba(255,200,87,.06)); }
+.stat.big strong { font-size: 32px; }
+#clock.danger { color: var(--coral); animation: pulse .7s infinite alternate; }
+@keyframes pulse { from { transform: scale(1); } to { transform: scale(1.09); } }
+
+#levelbar { display: flex; align-items: center; gap: 16px; margin: 14px 0 4px; flex-wrap: wrap; }
+#levels { display: flex; gap: 8px; flex-wrap: wrap; }
+.levelBtn {
+  font: inherit; cursor: pointer; color: var(--ink); border: 1px solid var(--line);
+  background: rgba(255,255,255,.06); border-radius: 999px; padding: 7px 13px; font-size: 14px;
+}
+.levelBtn small { color: var(--muted); margin-left: 5px; }
+.levelBtn.active { background: var(--gold); color: #3a2400; border-color: var(--gold); font-weight: bold; }
+.levelBtn.active small { color: #6b4a00; }
+.levelBtn.done::after { content: " ✓"; color: var(--mint); }
+.levelBtn.active.done::after { color: #14664a; }
+#timerWrap { flex: 1 1 180px; height: 12px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; border: 1px solid var(--line); }
+#timerBar { height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--mint), var(--gold), var(--coral)); transition: width .25s linear; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.actions button, .cardActions button {
+  font: inherit; cursor: pointer; border-radius: 11px; padding: 8px 14px; font-size: 15px;
+  border: 1px solid var(--line); color: var(--ink); background: rgba(255,255,255,.08);
+}
+.actions button:hover, .cardActions button:hover { background: rgba(255,255,255,.17); }
+kbd { font-family: inherit; font-size: 11px; border: 1px solid rgba(255,255,255,.4); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; color: var(--muted); }
+#message { margin: 8px 2px 10px; min-height: 24px; font-size: 18px; color: #ffe2a8; font-style: italic; }
+
+#stage { position: relative; display: flex; gap: 14px; align-items: stretch; justify-content: center; }
+.panel { margin: 0; flex: 1 1 0; max-width: 580px; }
+.panel figcaption {
+  display: flex; justify-content: space-between; gap: 10px; padding: 0 4px 7px;
+  font-size: 17px; letter-spacing: .4px;
+}
+.panelTag { color: var(--muted); font-style: italic; font-size: 15px; }
+.canvasWrap {
+  border-radius: 18px; padding: 7px; background: linear-gradient(160deg, #6b4a2f, #33241a);
+  box-shadow: 0 18px 44px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,220,160,.35);
+}
+canvas { display: block; width: 100%; height: auto; border-radius: 12px; cursor: crosshair; background: #87b7d9; }
+#versus {
+  align-self: center; width: 44px; height: 44px; flex: 0 0 44px; display: grid; place-items: center;
+  border-radius: 50%; background: var(--coral); color: #fff; font-weight: bold; font-size: 18px;
+  box-shadow: 0 8px 22px rgba(255,107,94,.45); z-index: 2;
+}
+#overlay {
+  position: absolute; inset: 0; display: grid; place-items: center; z-index: 5;
+  background: rgba(10, 7, 18, .55); backdrop-filter: blur(2px); border-radius: 18px;
+}
+#overlay[hidden] { display: none; }
+.card {
+  width: min(520px, 92%); text-align: center; padding: 28px 34px 24px; border-radius: 22px;
+  background: linear-gradient(170deg, #382b4a, #1d1629); border: 1px solid rgba(255,200,87,.55);
+  box-shadow: 0 30px 70px rgba(0,0,0,.6);
+}
+.eyebrow { margin: 0; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-size: 13px; }
+.card h2 { margin: 8px 0 2px; font-size: 36px; }
+#stars { font-size: 40px; letter-spacing: 8px; color: var(--gold); min-height: 48px; text-shadow: 0 0 18px rgba(255,200,87,.7); }
+#stars .dim { color: rgba(255,255,255,.22); text-shadow: none; }
+#overlayText { color: var(--muted); font-size: 17px; line-height: 1.45; }
+.cardStats { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 14px 0 18px; }
+.cardStats div { border: 1px solid var(--line); border-radius: 12px; padding: 8px 14px; min-width: 96px; }
+.cardStats b { display: block; font-size: 23px; }
+.cardStats span { font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); }
+.cardActions { display: flex; justify-content: center; gap: 10px; }
+#overlayPrimary { background: var(--gold); color: #3a2400; border-color: var(--gold); font-weight: bold; padding: 10px 22px; }
+#howto {
+  display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; margin-top: 14px;
+  color: var(--muted); font-size: 14.5px;
+}
+#howto b { color: var(--ink); }
+@media (max-width: 760px) {
+  #stage { flex-direction: column; align-items: center; }
+  #versus { transform: rotate(90deg); }
+  h1 { font-size: 30px; }
+}
